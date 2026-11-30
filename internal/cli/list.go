@@ -192,6 +192,20 @@ func cmdVersion(args []string) error {
 	return tw.Flush()
 }
 
+func cmdReindex(args []string) error {
+	fs := newFlags("reindex")
+	dir := fs.String("out", "web/data", "database directory")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	n, err := db.Reindex(*dir)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "indexed %d runs in %s\n", n, *dir)
+	return nil
+}
+
 func cmdServe(args []string) error {
 	fs := newFlags("serve")
 	addr := fs.String("addr", "localhost:8080", "listen address")

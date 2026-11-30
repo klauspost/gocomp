@@ -21,6 +21,8 @@ export async function openDB(loader) {
   const corpora = new Map(index.corpora.map((c) => [c.id, c]));
   const codecs = new Map(index.codecs.map((c) => [c.id, c]));
   const machines = new Map(Object.entries(index.machines || {}));
+  const runsOn = new Map();
+  for (const r of index.runs) runsOn.set(r.machine, (runsOn.get(r.machine) || 0) + 1);
   const vfields = variantFields(index.runs);
   const variantOf = (r) => vfields.map((f) => `${f}=${r.variant[f] ?? ''}`).join(' · ');
   const libsOf = (r) => Object.entries(r.libs || {}).flatMap(([m, vs]) => vs.map((v) => `${m}@${v}`));
@@ -147,10 +149,11 @@ export async function openDB(loader) {
     domains(s) {
       const all = scoped(s, null);
       const threads = uniq(all.flatMap((r) => r.threads)).sort((a, b) => a - b);
+      const cpus = uniq(scoped(s, 'machines').map((r) => r.machine));
       return {
         kinds: uniq(index.runs.map((r) => r.kind)),
         corpora: uniq(scoped(s, 'corpora').map((r) => r.corpus)),
-        machines: uniq(scoped(s, 'machines').map((r) => r.machine)),
+        machines: cpus,
         gos: uniq(scoped(s, 'gos').map((r) => r.go)),
         benches: uniq(scoped(s, 'bench').map((r) => r.bench)),
         variants: vfields.length ? uniq(scoped(s, 'variants').map(variantOf)) : [],
@@ -158,11 +161,15 @@ export async function openDB(loader) {
         threads,
         windows: uniq(all.flatMap((r) => r.windows)).sort((a, b) => a - b),
         // What an unset filter becomes. Mixing CPUs or thread counts splits
-        // every line and raises the banner, so the default is one of each:
-        // the CPU with the most measurements, and one thread -- the codec
-        // alone -- unless the slice has none, then the busiest thread count.
+        // every line and raises the banner, so the default is one of each.
+        // The CPU is the one with the most runs in the whole database, among
+        // those this slice has: counting within the slice would tie at one run
+        // per Go version, and counting rows would hand a corpus to whoever
+        // swept it hardest. The reference machine stays the default wherever
+        // it has results. One thread -- the codec alone -- unless the slice
+        // has none, then the busiest thread count.
         picks: {
-          machines: most(scoped(s, 'machines'), (r) => [r.machine]),
+          machines: [...cpus].sort((a, b) => runsOn.get(b) - runsOn.get(a)).slice(0, 1),
           threads: threads.includes(1) ? [1] : most(all, (r) => r.threads),
         },
         codecs: uniq(all.flatMap((r) => r.codecs)),

@@ -3,6 +3,8 @@
 Benchmarks Go compressors and decompressors purely in memory, and maintains the
 JSON database behind the static comparison site in [`web/`](web).
 
+The current results are live at <https://gocomp.klauspost.com/>.
+
 ```
 go tool task build                 # or: go build -o gocomp .
 ./gocomp                           # interactive selection
@@ -97,6 +99,7 @@ gocomp tui       interactive selection (the default with no arguments)
 gocomp corpus    list | fetch <id|tier|all> | verify | rm | path
 gocomp validate  round-trip integrity check with xxh3; writes nothing
 gocomp list      codecs | corpora | runs | presets
+gocomp reindex   rebuild web/data/index.json from the run files
 gocomp serve     serve web/ over HTTP so the site loads as ES modules
 gocomp version   tool, Go, library and environment information
 ```
@@ -263,6 +266,33 @@ all runs while none is ticked. Runs are listed newest first.
 Each run is re-read from disk before it is written, so a merge
 made while the pane was open is kept. `web/data` is in git, which is the undo.
 
+### Submitting results
+
+Results are submitted as pull requests that change `web/data`:
+
+1. Fork the repo and start from the latest `main`. The codec libraries are
+   pinned in `go.mod`, so an older checkout measures older library versions.
+2. Run `gocomp run -preset submit` on an otherwise idle machine. It covers the
+   small and medium corpora (about 480 MB to download) at one thread, so
+   results from different machines line up. Results merge into `web/data` in
+   your checkout.
+3. Look over the results with `gocomp serve`.
+4. Commit `web/data/index.json` and the new or changed files under
+   `web/data/runs/`, then open a pull request.
+
+Every submission changes `index.json`, so two pull requests usually conflict
+there even when their runs do not overlap. The index is derived entirely from
+the run files, so resolve the conflict by rebuilding it:
+
+```
+go tool task reindex       # or: gocomp reindex
+git add web/data/index.json
+```
+
+A run records the CPU and the build environment, and nothing that identifies
+the machine or its owner: no hostname, username, filesystem path, MAC address
+or serial number.
+
 ## The site
 
 `web/` is a plain static directory: no build step, no npm, no framework. Chart.js
@@ -327,7 +357,8 @@ single codec selected. A default row shows the size it stands for — `minlz`'s
 as 2M — and that size's chip selects it too.
 
 **One CPU and one thread count are shown by default**, since mixing either
-splits every line. The CPU is the one with the most measurements; threads is 1
+splits every line. The CPU is the one with the most runs in the whole
+database, among those the selection has results for; threads is 1
 wherever single-threaded results exist, otherwise the count with the most. A
 selection the next corpus does not have falls back to these, not to all, and
 `Compare by` CPU or Threads opens its filter.

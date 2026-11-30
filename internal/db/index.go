@@ -140,6 +140,41 @@ func (ix *Index) Save(dir string) error {
 	return writeAtomic(filepath.Join(dir, IndexFile), append(b, '\n'))
 }
 
+// Reindex rebuilds the index from the run files, which hold everything its run
+// entries and machines are derived from. It is how a conflicted index.json is
+// resolved: two submissions that add different runs touch different run files,
+// and only the index collides. A readable index keeps its dictionaries, since
+// RefreshCatalogs never drops an entry; an unreadable one, such as one holding
+// conflict markers, starts again from the registry.
+func Reindex(dir string) (int, error) {
+	ix, err := LoadIndex(dir)
+	if err != nil {
+		ix = &Index{}
+	}
+	ix.Runs, ix.Machines = []RunStub{}, map[string]MachineInfo{}
+	files, err := filepath.Glob(filepath.Join(dir, "runs", "*.json"))
+	if err != nil {
+		return 0, err
+	}
+	runs := make([]*Run, 0, len(files))
+	for _, f := range files {
+		r, err := loadRunFile(f)
+		if err != nil {
+			return 0, err
+		}
+		runs = append(runs, r)
+	}
+	// A machine's entry is taken from whichever of its runs is upserted last,
+	// and runs on one machine disagree slightly on total memory. Replaying in
+	// merge order gives the machine the entry the merges gave it.
+	sort.SliceStable(runs, func(i, j int) bool { return runs[i].Updated < runs[j].Updated })
+	for _, r := range runs {
+		ix.upsert(r)
+	}
+	ix.RefreshCatalogs()
+	return len(files), ix.Save(dir)
+}
+
 func nowUTC() string { return time.Now().UTC().Format(time.RFC3339) }
 
 func kindNames(k corpus.Kind) []string {

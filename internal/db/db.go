@@ -116,11 +116,17 @@ func (r *Run) fileName() string { return filepath.Join("runs", r.Corpus+"-"+r.ID
 
 // Load reads a run file, returning nil when it does not exist.
 func LoadRun(dir, corpus, id string) (*Run, error) {
-	p := filepath.Join(dir, "runs", corpus+"-"+id+".json")
-	b, err := os.ReadFile(p)
+	r, err := loadRunFile(filepath.Join(dir, "runs", corpus+"-"+id+".json"))
 	if os.IsNotExist(err) {
 		return nil, nil
 	}
+	return r, err
+}
+
+// loadRunFile reads a run by path. Corpus ids and run ids both contain '-', so
+// a file name cannot be split back into the two that LoadRun takes.
+func loadRunFile(p string) (*Run, error) {
+	b, err := os.ReadFile(p)
 	if err != nil {
 		return nil, err
 	}

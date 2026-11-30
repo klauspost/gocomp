@@ -22,6 +22,7 @@ var commands = []command{
 	{"corpus", "list, fetch, verify or remove cached corpora", cmdCorpus},
 	{"validate", "round-trip integrity check with xxh3; writes nothing", cmdValidate},
 	{"list", "list codecs, corpora, recorded runs or presets", cmdList},
+	{"reindex", "rebuild index.json from the run files", cmdReindex},
 	{"serve", "serve web/ over HTTP so the site loads as ES modules", cmdServe},
 	{"version", "print tool, Go, library and environment information", cmdVersion},
 }

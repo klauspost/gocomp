@@ -28,7 +28,10 @@ export function createControls(host, db, onChange) {
         { v: 'file', label: 'Single file' },
         { v: 'dir', label: 'Many files' },
       ].filter((o) => d.kinds.includes(o.v)), state.kind,
-      (v) => onChange({ kind: v, corpora: [], codecs: [] })));
+      (v) => onChange({
+        kind: v, codecs: [],
+        corpora: db.domains({ ...state, kind: v, corpora: [] }).corpora.slice(0, 1),
+      })));
 
       add(some(d.corpora) && single('Corpus', ['', ...d.corpora], state.corpora[0] ?? '',
         (v) => onChange({ corpora: v ? [v] : [] }),

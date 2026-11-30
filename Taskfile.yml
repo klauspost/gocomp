@@ -66,6 +66,12 @@ tasks:
     cmds:
       - ./{{.BIN}} validate {{.CLI_ARGS}}
 
+  reindex:
+    desc: Rebuild web/data/index.json from the run files, e.g. after a merge conflict
+    deps: [build]
+    cmds:
+      - ./{{.BIN}} reindex {{.CLI_ARGS}}
+
   serve:
     desc: Serve web/ so the site loads as ES modules
     deps: [build]
