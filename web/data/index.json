@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-11-25T11:48:31Z",
+ "generated": "2026-12-08T17:00:33Z",
  "formats": [
   {
    "id": "brotli",
@@ -65,6 +65,10 @@
   {
    "id": "zstd",
    "name": "Zstandard"
+  },
+  {
+   "id": "zxc",
+   "name": "ZXC"
   }
  ],
  "codecs": [
@@ -1364,6 +1368,68 @@
      "file"
     ]
    }
+  },
+  {
+   "id": "zxc",
+   "name": "ZXC",
+   "impl": "chmike/zxc-go",
+   "format": "zxc",
+   "module": "github.com/chmike/zxc-go",
+   "encode": {
+    "kinds": [
+     "file",
+     "dir"
+    ],
+    "conc": [
+     "file"
+    ],
+    "levels": [
+     {
+      "n": 1,
+      "name": "1",
+      "window": 524288
+     },
+     {
+      "n": 2,
+      "name": "2",
+      "window": 524288
+     },
+     {
+      "n": 3,
+      "name": "default",
+      "window": 524288
+     },
+     {
+      "n": 4,
+      "name": "4",
+      "window": 524288
+     },
+     {
+      "n": 5,
+      "name": "5",
+      "window": 524288
+     },
+     {
+      "n": 6,
+      "name": "6",
+      "window": 524288
+     },
+     {
+      "n": 7,
+      "name": "7",
+      "window": 524288
+     }
+    ]
+   },
+   "decode": {
+    "kinds": [
+     "file",
+     "dir"
+    ],
+    "conc": [
+     "file"
+    ]
+   }
   }
  ],
  "corpora": [
@@ -1778,7 +1844,7 @@
    },
    "os": {
     "name": "Windows",
-    "version": "10.0.26200"
+    "version": "10.0.26300"
    },
    "mem_total": 66189271040
   }
@@ -1828,11 +1894,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -1857,6 +1927,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -1878,11 +1949,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 772,
-   "n_decode": 918,
-   "merges": 38,
+   "n_encode": 800,
+   "n_decode": 1065,
+   "merges": 44,
    "created": "2026-09-23T18:47:02Z",
-   "updated": "2026-11-24T10:06:49Z"
+   "updated": "2026-12-08T16:49:23Z"
   },
   {
    "id": "279midoswyzse",
@@ -2093,11 +2164,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2122,6 +2197,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2143,11 +2219,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 767,
-   "n_decode": 926,
-   "merges": 34,
+   "n_encode": 795,
+   "n_decode": 1073,
+   "merges": 40,
    "created": "2026-09-23T12:50:53Z",
-   "updated": "2026-11-24T08:25:36Z"
+   "updated": "2026-12-08T16:45:43Z"
   },
   {
    "id": "11u1m7jbmgnj2",
@@ -2194,11 +2270,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2223,6 +2303,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2244,11 +2325,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 795,
-   "n_decode": 980,
-   "merges": 33,
+   "n_encode": 823,
+   "n_decode": 1127,
+   "merges": 38,
    "created": "2026-09-23T09:14:25Z",
-   "updated": "2026-11-24T09:10:47Z"
+   "updated": "2026-12-08T16:46:27Z"
   },
   {
    "id": "3oq2v0l2upbad",
@@ -2335,11 +2416,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2364,6 +2449,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2385,11 +2471,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 768,
-   "n_decode": 841,
-   "merges": 26,
+   "n_encode": 796,
+   "n_decode": 988,
+   "merges": 31,
    "created": "2026-09-23T20:03:09Z",
-   "updated": "2026-11-24T10:48:36Z"
+   "updated": "2026-12-08T16:50:30Z"
   },
   {
    "id": "2wf8aucf2e0yy",
@@ -2445,8 +2531,10 @@
    "bench": "1",
    "threads": [
     1,
+    2,
     4,
     8,
+    12,
     16
    ],
    "windows": [
@@ -2470,9 +2558,13 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
+    ],
     "github.com/golang/snappy": [
      "v1.0.0"
     ],
@@ -2492,6 +2584,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1"
     ],
@@ -2512,11 +2605,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 271,
-   "n_decode": 299,
-   "merges": 9,
+   "n_encode": 299,
+   "n_decode": 446,
+   "merges": 15,
    "created": "2026-09-24T10:31:57Z",
-   "updated": "2026-11-24T11:17:33Z"
+   "updated": "2026-12-08T16:51:53Z"
   },
   {
    "id": "3bpcm8vt4kcz5",
@@ -2531,6 +2624,10 @@
    "bench": "1",
    "threads": [
     1,
+    2,
+    4,
+    8,
+    12,
     16
    ],
    "windows": [
@@ -2543,14 +2640,20 @@
    "codecs": [
     "minlz",
     "mzsimd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
+    ],
     "github.com/klauspost/compress": [
-     "v1.20.5-0.20261119105852-4aeb7d1ae7b0"
+     "v1.20.5-0.20261119105852-4aeb7d1ae7b0",
+     "v1.20.6-0.20261123180907-6576e836af9d"
     ],
     "github.com/minio/minlz": [
-     ""
+     "",
+     "v0.0.0-20261208133634-7c9a5278e211"
     ]
    },
    "variant": {
@@ -2564,10 +2667,10 @@
     "numcpu": "32"
    },
    "n_encode": 10,
-   "n_decode": 10,
-   "merges": 3,
+   "n_decode": 98,
+   "merges": 8,
    "created": "2026-11-21T11:45:27Z",
-   "updated": "2026-11-21T20:59:41Z"
+   "updated": "2026-12-08T16:58:41Z"
   },
   {
    "id": "27kchhl47tzdx",
@@ -2613,11 +2716,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2642,6 +2749,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2663,11 +2771,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 824,
-   "n_decode": 981,
-   "merges": 41,
+   "n_encode": 859,
+   "n_decode": 1131,
+   "merges": 49,
    "created": "2026-09-23T14:18:57Z",
-   "updated": "2026-11-24T08:03:59Z"
+   "updated": "2026-12-08T16:59:28Z"
   },
   {
    "id": "tdzj047s0fbw",
@@ -2795,11 +2903,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2824,6 +2936,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2845,11 +2958,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 716,
-   "n_decode": 843,
-   "merges": 29,
+   "n_encode": 744,
+   "n_decode": 990,
+   "merges": 34,
    "created": "2026-09-23T20:29:38Z",
-   "updated": "2026-11-24T11:33:45Z"
+   "updated": "2026-12-08T16:52:27Z"
   },
   {
    "id": "1yc3fcmtobxif",
@@ -2895,11 +3008,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -2924,6 +3041,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -2945,11 +3063,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 757,
-   "n_decode": 906,
-   "merges": 32,
+   "n_encode": 785,
+   "n_decode": 1053,
+   "merges": 37,
    "created": "2026-09-23T16:55:20Z",
-   "updated": "2026-11-24T09:19:35Z"
+   "updated": "2026-12-08T16:46:53Z"
   },
   {
    "id": "3f2k5dbrkacmb",
@@ -3077,11 +3195,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3106,6 +3228,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3127,11 +3250,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 757,
-   "n_decode": 904,
-   "merges": 29,
+   "n_encode": 785,
+   "n_decode": 1051,
+   "merges": 34,
    "created": "2026-09-23T17:04:27Z",
-   "updated": "2026-11-24T09:26:41Z"
+   "updated": "2026-12-08T16:47:14Z"
   },
   {
    "id": "fz7hu0hctp0e",
@@ -3287,11 +3410,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3316,6 +3443,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3337,11 +3465,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 757,
-   "n_decode": 906,
-   "merges": 31,
+   "n_encode": 785,
+   "n_decode": 1053,
+   "merges": 36,
    "created": "2026-09-23T17:26:21Z",
-   "updated": "2026-11-24T09:40:00Z"
+   "updated": "2026-12-08T16:47:46Z"
   },
   {
    "id": "1g8lbvpe6a8xt",
@@ -3497,11 +3625,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3526,6 +3658,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3547,11 +3680,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 745,
-   "n_decode": 902,
-   "merges": 29,
+   "n_encode": 780,
+   "n_decode": 985,
+   "merges": 32,
    "created": "2026-09-23T14:24:21Z",
-   "updated": "2026-11-24T08:07:49Z"
+   "updated": "2026-12-08T14:07:15Z"
   },
   {
    "id": "2vrmjqwnll1kv",
@@ -3597,11 +3730,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3626,6 +3763,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3647,11 +3785,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 705,
-   "n_decode": 857,
-   "merges": 34,
+   "n_encode": 733,
+   "n_decode": 1004,
+   "merges": 40,
    "created": "2026-09-24T07:29:59Z",
-   "updated": "2026-11-24T09:42:40Z"
+   "updated": "2026-12-08T16:48:08Z"
   },
   {
    "id": "h4frqvsi6o03",
@@ -3738,11 +3876,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3766,6 +3908,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3787,11 +3930,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 671,
-   "n_decode": 799,
-   "merges": 24,
+   "n_encode": 699,
+   "n_decode": 946,
+   "merges": 29,
    "created": "2026-09-24T08:41:15Z",
-   "updated": "2026-11-24T11:51:41Z"
+   "updated": "2026-12-08T16:53:31Z"
   },
   {
    "id": "2wja8uxhdkrii",
@@ -3919,11 +4062,15 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -3948,6 +4095,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -3969,11 +4117,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 767,
-   "n_decode": 924,
-   "merges": 32,
+   "n_encode": 801,
+   "n_decode": 1077,
+   "merges": 40,
    "created": "2026-09-23T14:42:37Z",
-   "updated": "2026-11-24T08:12:11Z"
+   "updated": "2026-12-08T17:00:05Z"
   },
   {
    "id": "1r4vnyb1pg1jj",
@@ -4018,11 +4166,15 @@
     "s2s",
     "s2sn",
     "snappy",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/dsnet/compress": [
      "v0.0.1"
@@ -4042,6 +4194,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
     ],
     "github.com/pierrec/lz4/v4": [
@@ -4061,11 +4214,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 653,
-   "n_decode": 703,
-   "merges": 24,
+   "n_encode": 681,
+   "n_decode": 856,
+   "merges": 31,
    "created": "2026-10-13T10:34:25Z",
-   "updated": "2026-11-24T08:13:49Z"
+   "updated": "2026-12-08T17:00:33Z"
   },
   {
    "id": "2rs0cn96b813x",
@@ -4148,9 +4301,13 @@
     "s2sn",
     "snappy",
     "stdzstd",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
+    ],
     "github.com/golang/snappy": [
      "v1.0.0"
     ],
@@ -4169,6 +4326,7 @@
     ],
     "github.com/minio/minlz": [
      "",
+     "v0.0.0-20261208133634-7c9a5278e211",
      "v1.2.0",
      "v1.2.1",
      "v1.2.5-0.20261113115215-7c9a1627c7e4"
@@ -4190,11 +4348,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 515,
-   "n_decode": 543,
-   "merges": 15,
+   "n_encode": 543,
+   "n_decode": 690,
+   "merges": 20,
    "created": "2026-09-24T12:18:45Z",
-   "updated": "2026-11-24T12:30:00Z"
+   "updated": "2026-12-08T16:57:16Z"
   },
   {
    "id": "3g92xqq7iucwc",
