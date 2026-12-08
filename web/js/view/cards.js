@@ -448,9 +448,20 @@ export function measurementColumns(dim) {
 
 // One measure at a time, linear from zero. Bars encode length from a baseline,
 // so a log scale would break the contract the form makes with the reader.
-export function barsCard(ctx) {
+// The measure only ever ranked the bars, so it is picked on their card: in the
+// filter row it read as if it changed the charts above as well.
+const MEASURES = [
+  ['cspeed', 'Compression MB/s'], ['dspeed', 'Decompression MB/s'],
+  ['ratio', 'Compression ratio'], ['pct', '% reduction'],
+];
+
+export function barsCard(db, ctx) {
   const onToggleEntity = ctx.onToggleEntity;
   const c = card('Ranking', '');
+  const pick = el('div', 'segment');
+  pick.setAttribute('role', 'group');
+  pick.setAttribute('aria-label', 'Measure');
+  c.spacer.after(pick);
   const p = panel('');
   p.heading.style.display = 'none';
   const twin = tableTwin('Table view', (open) => ctx.onTable('bars', open));
@@ -464,6 +475,16 @@ export function barsCard(ctx) {
       last = { results, state };
       const m = METRICS[state.metric] || METRICS.cspeed;
       c.sub.textContent = `${m.label}, ${m.better === 'up' ? 'higher' : 'lower'} is better`;
+      const ops = db.domains(state).ops;
+      const has = { cspeed: ops.includes('c'), dspeed: ops.includes('d'), ratio: true, pct: true };
+      pick.replaceChildren(...MEASURES.filter(([id]) => has[id]).map(([id, label]) => {
+        const b = el('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.setAttribute('aria-pressed', String(id === m.id));
+        b.addEventListener('click', () => ctx.onMetric(id));
+        return b;
+      }));
 
       const src = m.id === 'dspeed' ? results.decode : results.encode;
       if (emptyState(c.root, p.root, src && src.series.length ? '' : `No ${m.label.toLowerCase()} measurements in this slice.`)) {

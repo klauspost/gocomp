@@ -47,6 +47,7 @@ async function main() {
   const ctx = {
     onToggleEntity: (id) => store.set({ emphasis: emphasise(kept, id, all.indexOf(id)) }),
     onClearEntities: () => store.set({ emphasis: DEFAULTS.emphasis }),
+    onMetric: (metric) => store.set({ metric }),
     onSort: (cardId, sort) => store.set({ sorts: withSort(store.get(), cardId, sort) }),
     onTable: (cardId, open) => store.set({ tables: withTable(store.get(), cardId, open) }),
     sortOf,
@@ -54,7 +55,7 @@ async function main() {
 
   const cards = [
     paretoCard(ctx),
-    barsCard(ctx),
+    barsCard(db, ctx),
     threadsCard(db, ctx),
     provenanceCard(db),
   ];
