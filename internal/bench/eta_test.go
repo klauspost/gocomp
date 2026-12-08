@@ -125,6 +125,37 @@ func TestETAFollowsTheRun(t *testing.T) {
 	pass("calibrated", vs[1], 6*time.Millisecond)
 }
 
+// What a corpus measured prices the corpora after it, as the database will
+// once the run merges it. A codec new to it is priced at once; a known one only
+// moves a median, and that waits for the next corpus.
+func TestETALearnsFromTheRun(t *testing.T) {
+	cfg, vs, cps, h := etaFixture(t)
+	eta := NewETA(cfg, h, cps, map[corpus.Kind][]Variant{corpus.KindFile: vs})
+	want := func(step string, wc, wt time.Duration, wu int) {
+		t.Helper()
+		if c, tot, u := eta.Left(); c != wc || tot != wt || u != wu {
+			t.Errorf("%s: cur %s, total %s, %d unknown; want %s, %s, %d", step, c, tot, u, wc, wt, wu)
+		}
+	}
+	result := func(v Variant, best time.Duration) {
+		r := &Result{Op: OpEncode, Codec: v.Enc.ID, Level: v.Level.N, Threads: 1, In: 1e6, Passes: 3, Best: best}
+		eta.Observe(Event{Kind: "result", Result: r})
+	}
+	eta.Observe(Event{Kind: "corpus", Corpus: "a"})
+
+	// a: 3*2ms + 3*3ms. b: 3*4ms + 3*3ms, and now vs[2] at a's 5ms.
+	result(vs[2], 5*time.Millisecond)
+	want("new codec", 15*time.Millisecond, 51*time.Millisecond, 0)
+
+	result(vs[0], 2*time.Millisecond)
+	result(vs[1], 6*time.Millisecond)
+	want("end of a", 0, 36*time.Millisecond, 0)
+
+	// vs[1] borrows the upper median of c's 3ms and a's 6ms.
+	eta.Observe(Event{Kind: "corpus", Corpus: "b"})
+	want("start of b", 45*time.Millisecond, 45*time.Millisecond, 0)
+}
+
 // Every measurement the Engine makes has to land on one the estimate planned,
 // or it waits for it forever: with no history, all are unknown until then.
 func TestETAMatchesEveryMeasurement(t *testing.T) {

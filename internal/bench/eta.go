@@ -49,31 +49,33 @@ func LoadHistory(dir string) History {
 	if err != nil {
 		return h
 	}
-	add := func(k Key, cp string, ns, n int64) {
-		if ns <= 0 || n <= 0 {
-			return
-		}
-		for _, t := range []int{k.threads, anyThreads} {
-			k.threads = t
-			if h[k] == nil {
-				h[k] = map[string][]float64{}
-			}
-			h[k][cp] = append(h[k][cp], float64(ns)/float64(n))
-		}
-	}
 	for _, s := range ix.Runs {
 		r, err := db.LoadRun(dir, s.Corpus, s.ID)
 		if err != nil || r == nil {
 			continue
 		}
 		for _, x := range r.Encode {
-			add(Key{OpEncode, x.Codec, codec.Variant(x.Codec, x.Level), x.Window, x.Threads}, r.Corpus, x.NS, x.In)
+			h.add(Key{OpEncode, x.Codec, codec.Variant(x.Codec, x.Level), x.Window, x.Threads}, r.Corpus, x.NS, x.In)
 		}
 		for _, x := range r.Decode {
-			add(Key{OpDecode, x.Codec, x.Src, x.Window, x.Threads}, r.Corpus, x.NS, x.Out)
+			h.add(Key{OpDecode, x.Codec, x.Src, x.Window, x.Threads}, r.Corpus, x.NS, x.Out)
 		}
 	}
 	return h
+}
+
+// add records a pass of k that took ns over n bytes of corpus cp.
+func (h History) add(k Key, cp string, ns, n int64) {
+	if ns <= 0 || n <= 0 {
+		return
+	}
+	for _, t := range []int{k.threads, anyThreads} {
+		k.threads = t
+		if h[k] == nil {
+			h[k] = map[string][]float64{}
+		}
+		h[k][cp] = append(h[k][cp], float64(ns)/float64(n))
+	}
 }
 
 // pass prices one pass of k over n bytes of corpus cp, at any thread count
@@ -102,10 +104,12 @@ func median(v []float64) float64 {
 
 // ETA is the expected time left in a run.
 type ETA struct {
-	cfg     Config
-	corpora []string
-	items   []map[Key]*etaItem // by corpus, in run order
-	at      int                // the corpus being measured; -1 before the first
+	cfg      Config
+	h        History
+	corpora  []corpus.Corpus
+	variants map[corpus.Kind][]Variant
+	items    []map[Key]*etaItem // by corpus, in run order
+	at       int                // the corpus being measured; -1 before the first
 	// Measured over expected first passes, for the current corpus's prices
 	// borrowed from other corpora. Those say what a codec costs, not what this
 	// corpus costs; a few measurements say how far off that is.
@@ -123,64 +127,77 @@ type etaItem struct {
 }
 
 // NewETA plans the measurements a run of cps will make, as the Engine and Plan
-// count them, and prices each from h.
+// count them, and prices each from h. What the run measures is added to h, so
+// a corpus is priced from those before it, as the next run would price it.
 func NewETA(cfg Config, h History, cps []corpus.Corpus, variants map[corpus.Kind][]Variant) *ETA {
-	e := &ETA{cfg: cfg, at: -1}
+	e := &ETA{cfg: cfg, h: h, corpora: cps, variants: variants, at: -1}
 	for _, cp := range cps {
-		n := cp.Bytes()
-		largest := 0
-		if cp.Kind == corpus.KindFile {
-			largest = int(n) // a directory's largest member is not known until it is loaded
-		}
-		vs := cfg.Expand(variants[cp.Kind], largest)
-		items := map[Key]*etaItem{}
-		price := func(k Key, conc bool) *etaItem {
-			d, own, _ := h.pass(k, conc, cp.ID, n)
-			it := &etaItem{pass: d, own: own}
-			items[k] = it
-			return it
-		}
-		for _, v := range vs {
-			conc := v.Enc.Concurrent(cp.Kind)
-			if cfg.Encode {
-				for _, t := range cfg.ThreadsFor(conc) {
-					price(v.encKey(t), conc)
-				}
-			}
-			if !cfg.Decode {
-				continue
-			}
-			var decs []*etaItem
-			for _, d := range cfg.DecodersOf(v, cp.Kind, vs) {
-				dc := d.Concurrent(cp.Kind)
-				for _, t := range cfg.ThreadsFor(dc) {
-					decs = append(decs, price(v.decKey(d.ID, t), dc))
-				}
-			}
-			// compressFor encodes the input once more, untimed, unless the
-			// encode phase hands its own output over.
-			if _, ok := cfg.sourceGroup(v, cp.Kind); len(decs) == 0 || cfg.Encode && cp.Kind == corpus.KindFile && ok {
-				continue
-			}
-			d, _, ok := h.pass(v.encKey(cfg.SrcThreads), conc, cp.ID, n)
-			for _, it := range decs {
-				it.prep = d / time.Duration(len(decs))
-				if !ok {
-					it.pass = 0
-				}
-			}
-		}
-		e.corpora = append(e.corpora, cp.ID)
-		e.items = append(e.items, items)
+		e.items = append(e.items, e.plan(cp))
 	}
 	return e
+}
+
+func (e *ETA) plan(cp corpus.Corpus) map[Key]*etaItem {
+	cfg, h := e.cfg, e.h
+	n := cp.Bytes()
+	largest := 0
+	if cp.Kind == corpus.KindFile {
+		largest = int(n) // a directory's largest member is not known until it is loaded
+	}
+	vs := cfg.Expand(e.variants[cp.Kind], largest)
+	items := map[Key]*etaItem{}
+	price := func(k Key, conc bool) *etaItem {
+		d, own, _ := h.pass(k, conc, cp.ID, n)
+		it := &etaItem{pass: d, own: own}
+		items[k] = it
+		return it
+	}
+	for _, v := range vs {
+		conc := v.Enc.Concurrent(cp.Kind)
+		if cfg.Encode {
+			for _, t := range cfg.ThreadsFor(conc) {
+				price(v.encKey(t), conc)
+			}
+		}
+		if !cfg.Decode {
+			continue
+		}
+		var decs []*etaItem
+		for _, d := range cfg.DecodersOf(v, cp.Kind, vs) {
+			dc := d.Concurrent(cp.Kind)
+			for _, t := range cfg.ThreadsFor(dc) {
+				decs = append(decs, price(v.decKey(d.ID, t), dc))
+			}
+		}
+		// compressFor encodes the input once more, untimed, unless the
+		// encode phase hands its own output over.
+		if _, ok := cfg.sourceGroup(v, cp.Kind); len(decs) == 0 || cfg.Encode && cp.Kind == corpus.KindFile && ok {
+			continue
+		}
+		d, _, ok := h.pass(v.encKey(cfg.SrcThreads), conc, cp.ID, n)
+		for _, it := range decs {
+			it.prep = d / time.Duration(len(decs))
+			if !ok {
+				it.pass = 0
+			}
+		}
+	}
+	return items
+}
+
+// replan prices the corpora from i on again, from what h has learned since.
+func (e *ETA) replan(i int) {
+	for ; i < len(e.items); i++ {
+		e.items[i] = e.plan(e.corpora[i])
+	}
 }
 
 // Observe moves the estimate on with one event from the run.
 func (e *ETA) Observe(ev Event) {
 	if ev.Kind == "corpus" {
-		e.at = slices.Index(e.corpora, ev.Corpus)
+		e.at = slices.IndexFunc(e.corpora, func(cp corpus.Corpus) bool { return cp.ID == ev.Corpus })
 		e.got, e.want = 0, 0
+		e.replan(max(e.at, 0))
 		return
 	}
 	if e.at < 0 || ev.Result == nil {
@@ -197,7 +214,23 @@ func (e *ETA) Observe(ev Event) {
 			e.want += it.pass
 		}
 		it.n, it.target, it.best = ev.Result.Passes, ev.Target, ev.Result.Best
-	case "result", "warn":
+	case "result":
+		r := ev.Result
+		n := r.In
+		if r.Op == OpDecode {
+			n = r.Out
+		}
+		k := r.Key()
+		_, known := e.h[k]
+		e.h.add(k, e.corpora[e.at].ID, int64(r.Best), n)
+		// A key new to the database turns measurements after this corpus from
+		// unknown to priced. Any other only nudges a median, which waits for the
+		// next corpus: a reprice takes milliseconds of the CPU being measured.
+		if !known {
+			e.replan(e.at + 1)
+		}
+		it.done = true
+	case "warn":
 		it.done = true
 	}
 }
