@@ -196,13 +196,16 @@ func Libs(mods []string) map[string]string {
 		return out
 	}
 	for _, d := range bi.Deps {
+		if !want[d.Path] {
+			continue
+		}
+		// Keyed by the path the codecs import: a fork's own path is not among
+		// them, and its version was dropped.
 		m := d
 		for m.Replace != nil {
 			m = m.Replace
 		}
-		if want[m.Path] {
-			out[m.Path] = m.Version
-		}
+		out[d.Path] = m.Version
 	}
 	return out
 }
