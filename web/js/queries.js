@@ -70,11 +70,16 @@ export function buildQueries(db, state) {
 
 // entitiesOf lists the colourable entities currently in scope, in a stable
 // order, so the legend and the emphasis picker agree.
+// Compression and decompression can each be newest on a different version, so
+// an entity's versions are those of both.
 export function entitiesOf(results) {
   const seen = new Map();
   for (const r of [results.encode, results.decode]) {
     if (!r) continue;
-    for (const s of r.series) if (!seen.has(s.entity)) seen.set(s.entity, s.entityLabel ?? s.label);
+    for (const s of r.series) {
+      if (!seen.has(s.entity)) seen.set(s.entity, { id: s.entity, label: s.entityLabel ?? s.label, pkg: s.entityPkg, vers: new Set() });
+      for (const v of s.entityVers ?? []) seen.get(s.entity).vers.add(v);
+    }
   }
-  return [...seen].map(([id, label]) => ({ id, label }));
+  return [...seen.values()];
 }
