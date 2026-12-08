@@ -1,8 +1,6 @@
 package codec
 
 import (
-	"io"
-
 	"github.com/klauspost/gocomp/internal/corpus"
 	"github.com/minio/minlz"
 )
@@ -97,15 +95,15 @@ func newMinLZEnc(lvl int, o Opts) (Encoder, error) {
 	return &streamEnc{rst: w.Reset, w: w, fast: w.EncodeBuffer, fin: w.Close}, nil
 }
 
+// The input is in memory, so it is decoded with the call made for that:
+// AppendDecompressed decodes the blocks straight into dst, where
+// DecodeConcurrent copies every block through its writer in stream order,
+// which caps it well below the decoders at many threads.
 func newMinLZDec(o Opts) (Decoder, error) {
-	r := minlz.NewReader(nil, minlz.ReaderFallback(false))
-	// DecodeConcurrent is the right entry point at every concurrency
-	// here; WriteTo is measurably slower on small inputs.
 	n := o.LibThreads(corpus.KindFile)
-	return &streamDec{
-		rst: nopReset(r.Reset),
-		fn:  func(w io.Writer) (int64, error) { return r.DecodeConcurrent(w, n) },
-	}, nil
+	return blockFn{fn: func(dst, src []byte) ([]byte, error) {
+		return minlz.AppendDecompressed(dst[:0], src, -1, n, minlz.ReaderFallback(false))
+	}}, nil
 }
 
 func newMzBlkEnc(lvl int, o Opts) (Encoder, error) {

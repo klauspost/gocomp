@@ -421,6 +421,8 @@ codec parallelises — so run it locally before trusting a new registration.
   at that thread count lands, so it is never encoded a second time.
 - Single-file and many-file corpora are separate: the first uses streaming APIs,
   the second block APIs with instance reuse, and they are never mixed in a chart.
+  The exceptions make one in-memory call on both: zxc, which has no other, and
+  MinLZ decoding, which uses `AppendDecompressed`.
 
 `gocomp list codecs` shows, per codec and direction, which corpus kinds
 actually parallelise. For the others the thread count is recorded but changes
