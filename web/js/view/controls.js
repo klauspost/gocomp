@@ -81,15 +81,6 @@ export function createControls(host, db, onChange) {
           machine: 'CPU', threads: 'Threads', lib: 'Library version', window: 'Window size',
         }[v])));
 
-      const measures = ['cspeed', 'dspeed', 'ratio', 'pct']
-        .filter((m) => (m === 'cspeed' ? d.ops.includes('c') : true))
-        .filter((m) => (m === 'dspeed' ? d.ops.includes('d') : true));
-      add(single('Measure', measures, state.metric,
-        (v) => onChange({ metric: v }), (v) => ({
-          cspeed: 'Compression MB/s', dspeed: 'Decompression MB/s',
-          ratio: 'Compression ratio', pct: '% reduction',
-        }[v])));
-
       add(segment('Speed axis', [
         { v: false, label: 'Linear' },
         { v: true, label: 'Log' },
