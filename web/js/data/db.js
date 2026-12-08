@@ -528,7 +528,11 @@ function closestSrc(rows) {
 // cmpVer orders on the numbers in a version string, so v1.9.0 sorts below
 // v1.20.0 where a string compare puts it above, and a pseudo-version sorts on
 // its timestamp. Only ever asked to compare two versions of one module.
+// Two pseudo-versions go by commit time alone: a pin to an unmerged fork
+// commit is v0.0.0-<time>, newer than the upstream v1.2.5-0.<time> it follows.
 function cmpVer(a, b) {
+  const ta = /\d{14}/.exec(a || '')?.[0], tb = /\d{14}/.exec(b || '')?.[0];
+  if (ta && tb && ta !== tb) return ta < tb ? -1 : 1;
   const x = (a || '').match(/\d+/g) || [];
   const y = (b || '').match(/\d+/g) || [];
   for (let i = 0; i < Math.max(x.length, y.length); i++) {
