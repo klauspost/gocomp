@@ -294,7 +294,10 @@ figcaption .spacer { flex: 1; }
 
 /* --------------------------------------------------------------- legend */
 
-.legend { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 12px; align-items: center; }
+.legend { position: relative; display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 12px; align-items: center; }
+/* A codec's versions, one to a line: two pseudo-versions side by side make a
+   tooltip wider than the chart. */
+.legend .tip .tt-note { white-space: pre; }
 .legend button {
   display: flex;
   align-items: center;

@@ -471,6 +471,14 @@ function runQuery(all, q, db) {
     // every slice of one codec shares that colour, and spelling out which
     // slice happened to be built first would be arbitrary.
     g.entityLabel = dimLabel(ent, g.dims[ent] ?? g.entity, db, null, entRows.get(g.entity));
+    // A codec id like zskp only hints at the package behind it, and never at
+    // the version, so the legend's hover names both: every version in view.
+    const c = ent === 'codec' && db.codecs.get(g.entity);
+    if (c) {
+      const std = c.module === 'std';
+      g.entityPkg = { name: c.name, path: std ? c.impl : c.module, std };
+      g.entityVers = uniq(entRows.get(g.entity).map((r) => r.libVer || 'unknown version'));
+    }
     return g;
   });
   // A numeric dimension sorts by value: by label, "1M window" lands before

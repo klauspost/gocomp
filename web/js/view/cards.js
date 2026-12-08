@@ -55,6 +55,8 @@ function panel(label) {
 
 function legend(host, entities, state, onToggle) {
   host.replaceChildren();
+  const tip = el('div', 'tip');
+  const hide = () => { tip.dataset.show = '0'; };
   for (const e of entities) {
     const c = colorsFor(e.id, state.emphasis, !state.picked);
     const b = el('button');
@@ -64,6 +66,13 @@ function legend(host, entities, state, onToggle) {
     key.style.background = c.stroke;
     const txt = document.createTextNode(e.label);
     b.append(key, txt);
+    if (e.pkg) {
+      const show = () => pkgTip(tip, b, e, c.stroke);
+      b.addEventListener('mouseenter', show);
+      b.addEventListener('focus', show);
+      b.addEventListener('mouseleave', hide);
+      b.addEventListener('blur', hide);
+    }
     b.addEventListener('click', () => onToggle(e.id));
     host.append(b);
   }
@@ -72,7 +81,29 @@ function legend(host, entities, state, onToggle) {
   if (state.picked) hint.textContent = `${n}/${SLOTS} highlighted — the rest stay as context`;
   else if (n < state.entityCount) hint.textContent = `the first ${n} of ${state.entityCount} in colour, the palette's limit — click one to highlight it`;
   else hint.textContent = 'all shown — click one to highlight it';
-  host.append(hint);
+  host.append(hint, tip);
+}
+
+// pkgTip is a legend entry's hover, built like the charts' own. A codec id like
+// zskp only hints at the package behind it, and never at the version. It opens
+// above the entry: the legend is the bottom of the card.
+function pkgTip(tip, b, e, color) {
+  const head = el('div', 'tt-head');
+  head.textContent = e.pkg.name;
+  const row = el('div', 'tt-row');
+  const key = el('span', 'tt-key');
+  key.style.background = color;
+  const path = el('span', 'tt-val');
+  path.textContent = e.pkg.path;
+  const name = el('span', 'tt-name');
+  name.textContent = e.pkg.std ? 'Go standard library' : '';
+  row.append(key, path, name);
+  const vers = el('div', 'tt-note');
+  vers.textContent = [...e.vers].sort((x, y) => x.localeCompare(y, undefined, { numeric: true })).join('\n');
+  tip.replaceChildren(head, row, vers);
+  const x = Math.max(0, Math.min(b.offsetLeft, tip.offsetParent.clientWidth - tip.offsetWidth));
+  tip.style.transform = `translate(${x}px, ${b.offsetTop - tip.offsetHeight - 6}px)`;
+  tip.dataset.show = '1';
 }
 
 // baseLabel names one measurement. A decode row has no level of its own --
