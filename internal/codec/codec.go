@@ -32,6 +32,7 @@ const (
 	FmtXZ           Format = "xz"
 	FmtLZMA2        Format = "lzma2"
 	FmtBzip2        Format = "bzip2"
+	FmtZXC          Format = "zxc"
 )
 
 // FormatName is the display label for a format.
@@ -40,6 +41,7 @@ var FormatName = map[Format]string{
 	FmtS2: "S2", FmtS2Block: "S2 block", FmtSnappy: "Snappy", FmtSnappyBlk: "Snappy block",
 	FmtMinLZ: "MinLZ", FmtMinLZBlk: "MinLZ block", FmtMinLZSIMD: "MinLZ SIMD", FmtMinLZSIMDBlk: "MinLZ SIMD block",
 	FmtLZ4: "LZ4", FmtBrotli: "Brotli", FmtXZ: "xz", FmtLZMA2: "LZMA2", FmtBzip2: "bzip2",
+	FmtZXC: "ZXC",
 }
 
 // Opts are fixed for the duration of one measurement.

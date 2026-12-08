@@ -167,6 +167,7 @@ smallest runs. A size equal to the codec's default *is* the default: `2M` on
 | `s2s` | block | 4K–64K | 64K−8 (snappy's limit) |
 | `minlz` | block | 4K–8M | 2M |
 | `lz4` | block | 64K, 256K, 1M, 4M | 4M |
+| `zxc` | block | 4K–2M | 512K |
 | `pgzip` | block | 32K–64M | 1M |
 | `br` | window | 1K–16M | 4M |
 | `xz`, `lzma2` | dictionary | 64K–2G | 8M |
