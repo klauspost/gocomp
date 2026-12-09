@@ -78,6 +78,12 @@ tasks:
     cmds:
       - ./{{.BIN}} serve {{.CLI_ARGS}}
 
+  publish:
+    desc: Upload web/ to the site host in ~/gocomp/credentials.json
+    interactive: true
+    cmds:
+      - go run ./internal/publish {{.CLI_ARGS}}
+
   check:
     desc: What CI runs
     cmds:
