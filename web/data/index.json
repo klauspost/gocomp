@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-08T17:00:33Z",
+ "generated": "2026-12-09T10:13:11Z",
  "formats": [
   {
    "id": "brotli",
@@ -1949,11 +1949,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 800,
-   "n_decode": 1065,
-   "merges": 44,
+   "n_encode": 828,
+   "n_decode": 1180,
+   "merges": 49,
    "created": "2026-09-23T18:47:02Z",
-   "updated": "2026-12-08T16:49:23Z"
+   "updated": "2026-12-09T10:13:11Z"
   },
   {
    "id": "279midoswyzse",
@@ -2219,11 +2219,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 795,
-   "n_decode": 1073,
-   "merges": 40,
+   "n_encode": 841,
+   "n_decode": 1079,
+   "merges": 43,
    "created": "2026-09-23T12:50:53Z",
-   "updated": "2026-12-08T16:45:43Z"
+   "updated": "2026-12-08T20:55:51Z"
   },
   {
    "id": "11u1m7jbmgnj2",
@@ -2325,11 +2325,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 823,
-   "n_decode": 1127,
-   "merges": 38,
+   "n_encode": 851,
+   "n_decode": 1133,
+   "merges": 40,
    "created": "2026-09-23T09:14:25Z",
-   "updated": "2026-12-08T16:46:27Z"
+   "updated": "2026-12-08T22:07:29Z"
   },
   {
    "id": "3oq2v0l2upbad",
@@ -2471,11 +2471,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 796,
-   "n_decode": 988,
-   "merges": 31,
+   "n_encode": 824,
+   "n_decode": 994,
+   "merges": 33,
    "created": "2026-09-23T20:03:09Z",
-   "updated": "2026-12-08T16:50:30Z"
+   "updated": "2026-12-08T23:59:08Z"
   },
   {
    "id": "2wf8aucf2e0yy",
@@ -2605,11 +2605,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 299,
-   "n_decode": 446,
-   "merges": 15,
+   "n_encode": 327,
+   "n_decode": 452,
+   "merges": 17,
    "created": "2026-09-24T10:31:57Z",
-   "updated": "2026-12-08T16:51:53Z"
+   "updated": "2026-12-09T00:33:53Z"
   },
   {
    "id": "3bpcm8vt4kcz5",
@@ -2635,6 +2635,7 @@
     65536,
     524288,
     1048576,
+    2097152,
     4194304
    ],
    "codecs": [
@@ -2667,10 +2668,10 @@
     "numcpu": "32"
    },
    "n_encode": 10,
-   "n_decode": 98,
-   "merges": 8,
+   "n_decode": 228,
+   "merges": 10,
    "created": "2026-11-21T11:45:27Z",
-   "updated": "2026-12-08T16:58:41Z"
+   "updated": "2026-12-08T17:49:14Z"
   },
   {
    "id": "27kchhl47tzdx",
@@ -2771,11 +2772,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 859,
+   "n_encode": 964,
    "n_decode": 1131,
-   "merges": 49,
+   "merges": 51,
    "created": "2026-09-23T14:18:57Z",
-   "updated": "2026-12-08T16:59:28Z"
+   "updated": "2026-12-08T18:46:23Z"
   },
   {
    "id": "tdzj047s0fbw",
@@ -2958,11 +2959,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 744,
+   "n_encode": 772,
    "n_decode": 990,
-   "merges": 34,
+   "merges": 35,
    "created": "2026-09-23T20:29:38Z",
-   "updated": "2026-12-08T16:52:27Z"
+   "updated": "2026-12-09T00:54:52Z"
   },
   {
    "id": "1yc3fcmtobxif",
@@ -3063,11 +3064,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 785,
-   "n_decode": 1053,
-   "merges": 37,
+   "n_encode": 813,
+   "n_decode": 1059,
+   "merges": 39,
    "created": "2026-09-23T16:55:20Z",
-   "updated": "2026-12-08T16:46:53Z"
+   "updated": "2026-12-08T22:16:48Z"
   },
   {
    "id": "3f2k5dbrkacmb",
@@ -3250,11 +3251,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 785,
-   "n_decode": 1051,
-   "merges": 34,
+   "n_encode": 813,
+   "n_decode": 1057,
+   "merges": 36,
    "created": "2026-09-23T17:04:27Z",
-   "updated": "2026-12-08T16:47:14Z"
+   "updated": "2026-12-08T22:22:45Z"
   },
   {
    "id": "fz7hu0hctp0e",
@@ -3465,11 +3466,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 785,
-   "n_decode": 1053,
-   "merges": 36,
+   "n_encode": 813,
+   "n_decode": 1059,
+   "merges": 38,
    "created": "2026-09-23T17:26:21Z",
-   "updated": "2026-12-08T16:47:46Z"
+   "updated": "2026-12-08T22:39:04Z"
   },
   {
    "id": "1g8lbvpe6a8xt",
@@ -3680,11 +3681,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 780,
+   "n_encode": 885,
    "n_decode": 985,
-   "merges": 32,
+   "merges": 33,
    "created": "2026-09-23T14:24:21Z",
-   "updated": "2026-12-08T14:07:15Z"
+   "updated": "2026-12-08T19:19:35Z"
   },
   {
    "id": "2vrmjqwnll1kv",
@@ -3785,11 +3786,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 733,
-   "n_decode": 1004,
-   "merges": 40,
+   "n_encode": 761,
+   "n_decode": 1010,
+   "merges": 42,
    "created": "2026-09-24T07:29:59Z",
-   "updated": "2026-12-08T16:48:08Z"
+   "updated": "2026-12-08T22:41:31Z"
   },
   {
    "id": "h4frqvsi6o03",
@@ -3930,11 +3931,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 699,
+   "n_encode": 727,
    "n_decode": 946,
-   "merges": 29,
+   "merges": 30,
    "created": "2026-09-24T08:41:15Z",
-   "updated": "2026-12-08T16:53:31Z"
+   "updated": "2026-12-09T01:20:01Z"
   },
   {
    "id": "2wja8uxhdkrii",
@@ -4117,11 +4118,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 801,
+   "n_encode": 907,
    "n_decode": 1077,
-   "merges": 40,
+   "merges": 41,
    "created": "2026-09-23T14:42:37Z",
-   "updated": "2026-12-08T17:00:05Z"
+   "updated": "2026-12-08T20:03:31Z"
   },
   {
    "id": "1r4vnyb1pg1jj",
@@ -4214,11 +4215,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 681,
+   "n_encode": 793,
    "n_decode": 856,
-   "merges": 31,
+   "merges": 32,
    "created": "2026-10-13T10:34:25Z",
-   "updated": "2026-12-08T17:00:33Z"
+   "updated": "2026-12-08T20:15:43Z"
   },
   {
    "id": "2rs0cn96b813x",
@@ -4348,11 +4349,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 543,
+   "n_encode": 571,
    "n_decode": 690,
-   "merges": 20,
+   "merges": 21,
    "created": "2026-09-24T12:18:45Z",
-   "updated": "2026-12-08T16:57:16Z"
+   "updated": "2026-12-09T09:29:09Z"
   },
   {
    "id": "3g92xqq7iucwc",
