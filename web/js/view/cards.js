@@ -317,6 +317,56 @@ export function paretoCard(ctx) {
     return { head, rows, note };
   }
 
+  // twinsOf finds the points in the other panel measuring the same compressed
+  // bytes: what an encode point wrote is what a decode point read. Under LATEST
+  // each side can be newest on a different library version, so the version
+  // only narrows the match where both sides have it.
+  function twinsOf(r, chart) {
+    const key = (x) => [x.corpus, x.machine, x.bench, x.variant, x.go, x.threads, x.window,
+      ...(x.op === 'c' ? [x.codec, x.level] : [x.srcCodec, x.srcLevel])].join('|');
+    const ver = (x) => (x.op === 'c' ? x.libVer : x.srcLibVer);
+    const k = key(r);
+    const hits = chart.data.datasets.flatMap((ds, datasetIndex) => (ds.__points ?? [])
+      .flatMap((p, index) => (key(p) === k ? [{ datasetIndex, index, same: ver(p) === ver(r) }] : [])));
+    return hits.some((h) => h.same) ? hits.filter((h) => h.same) : hits;
+  }
+
+  // Hovering a point marks its twins in the other panel. The ratio axis is
+  // shared, so they sit straight above or below. Not their tooltip: placed the
+  // way tooltipFor places it, it can cover the very point it marks.
+  const twinHover = (other) => ({
+    id: 'twinHover',
+    afterEvent(chart) {
+      const to = charts[other];
+      if (!to) return;
+      const twins = chart.getActiveElements()
+        .flatMap((a) => twinsOf(chart.data.datasets[a.datasetIndex].__points[a.index], to));
+      const cur = to.$twins ?? [];
+      if (twins.length === cur.length
+        && twins.every((t, i) => t.datasetIndex === cur[i].datasetIndex && t.index === cur[i].index)) return;
+      to.$twins = twins;
+      placeTwins(to);
+    },
+    // A resize or a card update moves the points out from under the marks.
+    afterDraw: placeTwins,
+  });
+
+  // The marks are elements over the canvas rather than drawn in it: a pulse on
+  // the canvas would redraw the whole chart every frame. An update can leave
+  // $twins pointing past the datasets until the next event recomputes them.
+  function placeTwins(chart) {
+    const box = chart.canvas.parentElement;
+    box.querySelectorAll('.twin').forEach((m) => m.remove());
+    for (const { datasetIndex, index } of chart.$twins ?? []) {
+      const p = chart.data.datasets[datasetIndex] && chart.getDatasetMeta(datasetIndex).data[index];
+      if (!p) continue;
+      const m = el('span', 'twin');
+      m.style.left = `${p.x}px`;
+      m.style.top = `${p.y}px`;
+      box.append(m);
+    }
+  }
+
   function drawPanel(p, chartKey, res, state, metricId, fronts) {
     if (!res || !res.series.length) {
       p.root.style.display = 'none';
@@ -329,7 +379,7 @@ export function paretoCard(ctx) {
       charts[chartKey].options = cfg.options;
       charts[chartKey].update('none');
     } else {
-      charts[chartKey] = createChart(p.canvas, cfg);
+      charts[chartKey] = createChart(p.canvas, { ...cfg, plugins: [twinHover(chartKey === 'c' ? 'd' : 'c')] });
       clickToToggle(p.canvas, () => charts[chartKey], onToggleEntity);
     }
   }
