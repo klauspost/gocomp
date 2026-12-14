@@ -21,7 +21,7 @@ require (
 	github.com/klauspost/stdgozstd v0.0.0-20260722174150-eb4821197265
 	github.com/minio/minlz v1.3.3-0.20261208152202-e94cac2e9217
 	github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
-	github.com/pierrec/lz4/v4 v4.1.30
+	github.com/pierrec/lz4/v4 v4.2.0-pre.1
 	github.com/pkg/sftp v1.13.13
 	github.com/ulikunitz/xz v0.5.17
 	github.com/zeebo/xxh3 v1.1.1-0.20261202184556-c6fdb4dbc380
