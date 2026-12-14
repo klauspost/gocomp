@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-09T10:13:11Z",
+ "generated": "2026-12-14T09:43:24Z",
  "formats": [
   {
    "id": "brotli",
@@ -2779,6 +2779,50 @@
    "updated": "2026-12-08T18:46:23Z"
   },
   {
+   "id": "39xmbe0hbug1z",
+   "file": "runs/enwik9-39xmbe0hbug1z.json",
+   "corpus": "enwik9",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4"
+   ],
+   "libs": {
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "1f0533f6be5d8e95",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 54,
+   "n_decode": 54,
+   "merges": 1,
+   "created": "2026-12-14T09:13:31Z",
+   "updated": "2026-12-14T09:43:19Z"
+  },
+  {
    "id": "tdzj047s0fbw",
    "file": "runs/enwik9-tdzj047s0fbw.json",
    "corpus": "enwik9",
@@ -3272,7 +3316,9 @@
     1
    ],
    "windows": [
-    0
+    0,
+    1048576,
+    2097152
    ],
    "codecs": [
     "br",
@@ -3284,11 +3330,15 @@
     "mzsimd",
     "s2",
     "snappy",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/golang/snappy": [
      "v1.0.0"
@@ -3320,11 +3370,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 108,
-   "n_decode": 154,
-   "merges": 3,
+   "n_encode": 129,
+   "n_decode": 175,
+   "merges": 4,
    "created": "2026-10-01T10:57:35Z",
-   "updated": "2026-11-25T11:37:37Z"
+   "updated": "2026-12-09T12:09:03Z"
   },
   {
    "id": "3okwf5kp2awb4",
@@ -3487,7 +3537,9 @@
     1
    ],
    "windows": [
-    0
+    0,
+    1048576,
+    2097152
    ],
    "codecs": [
     "br",
@@ -3499,11 +3551,15 @@
     "mzsimd",
     "s2",
     "snappy",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/golang/snappy": [
      "v1.0.0"
@@ -3535,11 +3591,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 108,
-   "n_decode": 154,
-   "merges": 3,
+   "n_encode": 129,
+   "n_decode": 175,
+   "merges": 4,
    "created": "2026-10-01T15:22:54Z",
-   "updated": "2026-11-25T11:38:31Z"
+   "updated": "2026-12-09T12:19:39Z"
   },
   {
    "id": "3fwo4v1pno0tk",
@@ -3581,6 +3637,49 @@
    "merges": 1,
    "created": "2026-10-31T17:14:13Z",
    "updated": "2026-10-31T18:42:28Z"
+  },
+  {
+   "id": "abefuhtfnpo1",
+   "file": "runs/parking-citations-abefuhtfnpo1.json",
+   "corpus": "parking-citations",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4"
+   ],
+   "libs": {
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "99bc1680ebf993d",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 27,
+   "n_decode": 0,
+   "merges": 0,
+   "created": "2026-12-14T09:43:24Z",
+   "updated": "2026-12-14T09:43:24Z"
   },
   {
    "id": "wv3vmbf24szl",
@@ -4370,7 +4469,9 @@
     1
    ],
    "windows": [
-    0
+    0,
+    1048576,
+    2097152
    ],
    "codecs": [
     "br",
@@ -4382,11 +4483,15 @@
     "mzsimd",
     "s2",
     "snappy",
-    "zskp"
+    "zskp",
+    "zxc"
    ],
    "libs": {
     "github.com/andybalholm/brotli": [
      "v1.2.4"
+    ],
+    "github.com/chmike/zxc-go": [
+     "v0.0.0-20261106160249-0648bf3d9056"
     ],
     "github.com/golang/snappy": [
      "v1.0.0"
@@ -4418,11 +4523,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 108,
-   "n_decode": 154,
-   "merges": 3,
+   "n_encode": 129,
+   "n_decode": 175,
+   "merges": 4,
    "created": "2026-10-01T13:09:07Z",
-   "updated": "2026-11-25T11:48:31Z"
+   "updated": "2026-12-09T14:25:52Z"
   },
   {
    "id": "a1w07wt3ind9",
