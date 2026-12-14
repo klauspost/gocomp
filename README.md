@@ -377,6 +377,8 @@ measurement was taken with. A point never re-measured on a newer one keeps its
 older one. The standard library's version is the Go version, so measuring it
 on a new Go release replaces the old one in the default view. Clearing either
 filter draws every version as its own line, and comparing by either opens it.
+The site counts Go versions by minor release: `go1.27.1` and `go1.27.5` are
+both `go1.27`, and a point measured on both shows the newer one.
 The warning about runs that are not directly comparable counts only runs with
 something on screen, and can be dismissed.
 

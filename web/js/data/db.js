@@ -15,6 +15,13 @@ export const LATEST = 'latest';
 
 export async function openDB(loader) {
   const index = await loader.index();
+  // A patch release is folded into its minor: otherwise every toolchain point
+  // update splits a machine's history into another Go version, and that noise
+  // outweighs what a point release changes. The exact one stays for display.
+  for (const r of index.runs) {
+    r.goPatch = r.go;
+    r.go = goMinor(r.go);
+  }
   const rows = []; // flat, denormalised; one entry per measurement
   const ingested = new Set();
 
@@ -25,7 +32,7 @@ export async function openDB(loader) {
   for (const r of index.runs) runsOn.set(r.machine, (runsOn.get(r.machine) || 0) + 1);
   const vfields = variantFields(index.runs);
   const variantOf = (r) => vfields.map((f) => `${f}=${r.variant[f] ?? ''}`).join(' · ');
-  const libsOf = (r) => Object.entries(r.libs || {}).flatMap(([m, vs]) => vs.map((v) => `${m}@${v}`));
+  const libsOf = (r) => Object.entries(r.libs || {}).flatMap(([m, vs]) => vs.map((v) => stdMinor(`${m}@${v}`)));
   // A level's word only means anything next to its codec -- level 1 is
   // "fastest" for zstd and "default" for s2 -- so it is resolved here, where
   // the codec is known, and rides on the row. Views then name a measurement
@@ -82,10 +89,10 @@ export async function openDB(loader) {
   function ingest(stub, file) {
     if (ingested.has(stub.id)) return;
     ingested.add(stub.id);
-    const libs = file.libs || [];
+    const libs = (file.libs || []).map(stdMinor);
     const base = {
       runId: stub.id, corpus: stub.corpus, kind: stub.kind, machine: stub.machine,
-      go: stub.go, goarch: stub.goarch, goamd64: stub.goamd64 || '', bench: stub.bench,
+      go: stub.go, goPatch: stub.goPatch, goarch: stub.goarch, goamd64: stub.goamd64 || '', bench: stub.bench,
       variant: variantOf(stub),
     };
 
@@ -280,6 +287,16 @@ function verOf(lib) {
   return i < 0 ? '' : lib.slice(i + 1);
 }
 
+// A pre-release (go1.28rc1) has no patch to drop.
+function goMinor(v) {
+  return v?.replace(/^(go\d+\.\d+)\.\d+/, '$1');
+}
+
+// The standard library's version is the Go version, so it folds the same way.
+function stdMinor(lib) {
+  return lib?.startsWith('std@') ? `std@${goMinor(lib.slice(4))}` : lib;
+}
+
 function moduleOf(lib) {
   const i = lib.lastIndexOf('@');
   return i < 0 ? lib : lib.slice(0, i);
@@ -367,6 +384,10 @@ function runQuery(all, q, db) {
   // below the UI, so no hand-edited URL or future card can bypass it.
   const kinds = new Set(rows.map((r) => r.kind));
   if (kinds.size > 1) throw new QueryError('MIXED_CORPUS_KIND');
+
+  // Two patch releases of one Go are one version here, so a point measured on
+  // both would be drawn twice; the newer one stands for it.
+  rows = [...newest(rows, (r) => [r.go, r.lib, r.srcLibVer].join('|'), (a, b) => cmpVer(a.goPatch, b.goPatch))];
 
   // Chosen by size alone, a default row is that size: with only 2M picked,
   // minlz's default is a 2M row like s2's, not a series of its own.

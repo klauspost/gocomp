@@ -805,7 +805,7 @@ export function provenanceCard(db) {
         add(`${corpus?.name || run.corpus}`,
           `${m?.label || run.machine} · ${m?.cpu?.physical_cores ?? '?'} cores / ${m?.cpu?.logical_cores ?? '?'} threads`
           + ` · x86-64-v${m?.cpu?.x64level ?? '?'} · L3 ${fmt.bytes(m?.cpu?.cache?.l3 ?? 0)}`
-          + ` · ${run.go} ${run.goos}/${run.goarch}${run.goamd64 ? ` GOAMD64=${run.goamd64}` : ''}`
+          + ` · ${run.goPatch} ${run.goos}/${run.goarch}${run.goamd64 ? ` GOAMD64=${run.goamd64}` : ''}`
           + ` · bench ${run.bench} · updated ${run.updated.slice(0, 10)}`,
           i ? 'run sep' : 'run');
         for (const [mod, vers] of Object.entries(run.libs || {})) {
