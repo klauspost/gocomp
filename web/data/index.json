@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-14T09:43:24Z",
+ "generated": "2026-12-15T08:40:57Z",
  "formats": [
   {
    "id": "brotli",
@@ -648,6 +648,12 @@
      {
       "n": 9,
       "name": "9",
+      "window": 1048576
+     },
+     {
+      "n": 10,
+      "name": "ultra",
+      "slow": true,
       "window": 1048576
      }
     ]
@@ -1997,6 +2003,54 @@
    "updated": "2026-10-31T21:22:50Z"
   },
   {
+   "id": "wvcq742wflca",
+   "file": "runs/10gb-tar-wvcq742wflca.json",
+   "corpus": "10gb-tar",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "81783e7211385804",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:56:58Z",
+   "updated": "2026-12-15T00:53:38Z"
+  },
+  {
    "id": "30qd46mh50cct",
    "file": "runs/adresser-30qd46mh50cct.json",
    "corpus": "adresser",
@@ -2226,6 +2280,54 @@
    "updated": "2026-12-08T20:55:51Z"
   },
   {
+   "id": "3i6gkel8jr92t",
+   "file": "runs/apache-log-3i6gkel8jr92t.json",
+   "corpus": "apache-log",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "9fead057bf6c08d1",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 3,
+   "created": "2026-12-14T11:44:27Z",
+   "updated": "2026-12-14T20:40:38Z"
+  },
+  {
    "id": "11u1m7jbmgnj2",
    "file": "runs/cockroach-log-11u1m7jbmgnj2.json",
    "corpus": "cockroach-log",
@@ -2332,6 +2434,54 @@
    "updated": "2026-12-08T22:07:29Z"
   },
   {
+   "id": "1f84ra8a37tpw",
+   "file": "runs/cockroach-log-1f84ra8a37tpw.json",
+   "corpus": "cockroach-log",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "2c7203e5bfd0c670",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:31:08Z",
+   "updated": "2026-12-14T21:06:38Z"
+  },
+  {
    "id": "3oq2v0l2upbad",
    "file": "runs/cockroach-log-3oq2v0l2upbad.json",
    "corpus": "cockroach-log",
@@ -2371,6 +2521,53 @@
    "merges": 1,
    "created": "2026-10-31T18:07:23Z",
    "updated": "2026-10-31T19:16:16Z"
+  },
+  {
+   "id": "1mkfxbk5w86ib",
+   "file": "runs/consensus-db-1mkfxbk5w86ib.json",
+   "corpus": "consensus-db",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "bb4b18daafb15521",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 38,
+   "n_decode": 38,
+   "merges": 2,
+   "created": "2026-12-14T19:09:37Z",
+   "updated": "2026-12-15T07:57:19Z"
   },
   {
    "id": "1rxejhkl4h7xx",
@@ -2612,6 +2809,53 @@
    "updated": "2026-12-09T00:33:53Z"
   },
   {
+   "id": "2d7clyl5fggir",
+   "file": "runs/enwik10-2d7clyl5fggir.json",
+   "corpus": "enwik10",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "94db1087eb40b966",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 38,
+   "n_decode": 38,
+   "merges": 1,
+   "created": "2026-12-14T19:25:35Z",
+   "updated": "2026-12-15T08:07:34Z"
+  },
+  {
    "id": "3bpcm8vt4kcz5",
    "file": "runs/enwik8-3bpcm8vt4kcz5.json",
    "corpus": "enwik8",
@@ -2799,9 +3043,13 @@
     1048576
    ],
    "codecs": [
-    "lz4"
+    "lz4",
+    "pgzip"
    ],
    "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
     "github.com/pierrec/lz4/v4": [
      "v4.2.0-pre.1"
     ]
@@ -2816,11 +3064,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 54,
-   "n_decode": 54,
-   "merges": 1,
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 6,
    "created": "2026-12-14T09:13:31Z",
-   "updated": "2026-12-14T09:43:19Z"
+   "updated": "2026-12-14T20:18:30Z"
   },
   {
    "id": "tdzj047s0fbw",
@@ -2903,6 +3151,53 @@
    "merges": 0,
    "created": "2026-10-31T22:41:12Z",
    "updated": "2026-10-31T22:41:12Z"
+  },
+  {
+   "id": "35toh1xt9hekt",
+   "file": "runs/github-june-35toh1xt9hekt.json",
+   "corpus": "github-june",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "86341acdf6fb5554",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 38,
+   "n_decode": 38,
+   "merges": 1,
+   "created": "2026-12-14T19:32:01Z",
+   "updated": "2026-12-15T08:10:52Z"
   },
   {
    "id": "gkrn7gt17why",
@@ -3115,6 +3410,54 @@
    "updated": "2026-12-08T22:16:48Z"
   },
   {
+   "id": "2a1tpp20i5i2e",
+   "file": "runs/github-ranks-2a1tpp20i5i2e.json",
+   "corpus": "github-ranks",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "e4de7572725712c3",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:33:15Z",
+   "updated": "2026-12-14T21:33:42Z"
+  },
+  {
    "id": "3f2k5dbrkacmb",
    "file": "runs/github-ranks-3f2k5dbrkacmb.json",
    "corpus": "github-ranks",
@@ -3195,6 +3538,54 @@
    "merges": 1,
    "created": "2026-10-31T18:31:31Z",
    "updated": "2026-10-31T19:39:08Z"
+  },
+  {
+   "id": "2rti0hst1ez1q",
+   "file": "runs/gob-stream-2rti0hst1ez1q.json",
+   "corpus": "gob-stream",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "b47c93e1f5280cfa",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:35:55Z",
+   "updated": "2026-12-14T21:42:32Z"
   },
   {
    "id": "kh4sr0y2n0do",
@@ -3375,6 +3766,54 @@
    "merges": 4,
    "created": "2026-10-01T10:57:35Z",
    "updated": "2026-12-09T12:09:03Z"
+  },
+  {
+   "id": "1l8w0kakyyi7t",
+   "file": "runs/nyc-taxi-1l8w0kakyyi7t.json",
+   "corpus": "nyc-taxi",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "a5d856f28baf4bd8",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:41:28Z",
+   "updated": "2026-12-14T22:14:08Z"
   },
   {
    "id": "3okwf5kp2awb4",
@@ -3650,6 +4089,7 @@
    "goamd64": "v1",
    "bench": "1",
    "threads": [
+    1,
     16
    ],
    "windows": [
@@ -3658,9 +4098,13 @@
     1048576
    ],
    "codecs": [
-    "lz4"
+    "lz4",
+    "pgzip"
    ],
    "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
     "github.com/pierrec/lz4/v4": [
      "v4.2.0-pre.1"
     ]
@@ -3675,11 +4119,11 @@
     "goos": "windows",
     "numcpu": "32"
    },
-   "n_encode": 27,
-   "n_decode": 0,
-   "merges": 0,
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 4,
    "created": "2026-12-14T09:43:24Z",
-   "updated": "2026-12-14T09:43:24Z"
+   "updated": "2026-12-14T20:21:57Z"
   },
   {
    "id": "wv3vmbf24szl",
@@ -3785,6 +4229,54 @@
    "merges": 33,
    "created": "2026-09-23T14:24:21Z",
    "updated": "2026-12-08T19:19:35Z"
+  },
+  {
+   "id": "13uaqvom36fzb",
+   "file": "runs/rand2gb-13uaqvom36fzb.json",
+   "corpus": "rand2gb",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "3c19fac2e9108f85",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 1,
+   "created": "2026-12-14T18:42:19Z",
+   "updated": "2026-12-14T22:17:42Z"
   },
   {
    "id": "2vrmjqwnll1kv",
@@ -4037,6 +4529,53 @@
    "updated": "2026-12-09T01:20:01Z"
   },
   {
+   "id": "1reqtbccqmum2",
+   "file": "runs/rawstudio-1reqtbccqmum2.json",
+   "corpus": "rawstudio",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "8d8f6ec144067f08",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 38,
+   "n_decode": 38,
+   "merges": 1,
+   "created": "2026-12-14T19:44:37Z",
+   "updated": "2026-12-15T08:28:21Z"
+  },
+  {
    "id": "2wja8uxhdkrii",
    "file": "runs/rawstudio-2wja8uxhdkrii.json",
    "corpus": "rawstudio",
@@ -4224,6 +4763,102 @@
    "updated": "2026-12-08T20:03:31Z"
   },
   {
+   "id": "y66jyewn4ven",
+   "file": "runs/reddit-y66jyewn4ven.json",
+   "corpus": "reddit",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "a18d5c4b04075c98",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 3,
+   "created": "2026-12-14T11:43:18Z",
+   "updated": "2026-12-14T20:28:53Z"
+  },
+  {
+   "id": "1768saa0j51nx",
+   "file": "runs/silesia-1768saa0j51nx.json",
+   "corpus": "silesia",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    1,
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "dce9fc0beb844537",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 65,
+   "n_decode": 65,
+   "merges": 3,
+   "created": "2026-12-14T11:43:26Z",
+   "updated": "2026-12-14T20:32:55Z"
+  },
+  {
    "id": "1r4vnyb1pg1jj",
    "file": "runs/silesia-1r4vnyb1pg1jj.json",
    "corpus": "silesia",
@@ -4360,6 +4995,53 @@
    "merges": 1,
    "created": "2026-10-31T17:22:15Z",
    "updated": "2026-10-31T18:48:55Z"
+  },
+  {
+   "id": "23v0czidulaii",
+   "file": "runs/sofia-air-23v0czidulaii.json",
+   "corpus": "sofia-air",
+   "kind": "file",
+   "machine": "1omrle93",
+   "go": "go1.27.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "goamd64": "v1",
+   "bench": "1",
+   "threads": [
+    16
+   ],
+   "windows": [
+    0,
+    65536,
+    1048576
+   ],
+   "codecs": [
+    "lz4",
+    "pgzip"
+   ],
+   "libs": {
+    "github.com/klauspost/pgzip": [
+     "v1.3.1"
+    ],
+    "github.com/pierrec/lz4/v4": [
+     "v4.2.0-pre.1"
+    ]
+   },
+   "variant": {
+    "cgo": "true",
+    "corpus_hash": "70ca62df9462f8d2",
+    "goamd64": "v1",
+    "goarch": "amd64",
+    "gogc": "100",
+    "gomemlimit": "0",
+    "goos": "windows",
+    "numcpu": "32"
+   },
+   "n_encode": 38,
+   "n_decode": 38,
+   "merges": 1,
+   "created": "2026-12-14T20:02:31Z",
+   "updated": "2026-12-15T08:40:57Z"
   },
   {
    "id": "2knsx6y0c5dgn",
