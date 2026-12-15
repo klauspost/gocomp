@@ -15,13 +15,13 @@ require (
 	github.com/chmike/zxc-go v0.0.0-20261106160249-0648bf3d9056
 	github.com/dsnet/compress v0.0.1
 	github.com/golang/snappy v1.0.0
-	github.com/klauspost/compress v1.20.6-0.20261123180907-6576e836af9d
+	github.com/klauspost/compress v1.21.0
 	github.com/klauspost/cpuid/v2 v2.4.2
-	github.com/klauspost/pgzip v1.3.0
+	github.com/klauspost/pgzip v1.3.1
 	github.com/klauspost/stdgozstd v0.0.0-20260722174150-eb4821197265
 	github.com/minio/minlz v1.3.3-0.20261208152202-e94cac2e9217
 	github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
-	github.com/pierrec/lz4/v4 v4.1.30
+	github.com/pierrec/lz4/v4 v4.2.0-pre.1
 	github.com/pkg/sftp v1.13.13
 	github.com/ulikunitz/xz v0.5.17
 	github.com/zeebo/xxh3 v1.1.1-0.20261202184556-c6fdb4dbc380

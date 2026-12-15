@@ -31,7 +31,7 @@ func s2Opts(lvl int) []s2.WriterOption {
 
 func s2BlockEnc(lvl int) func(dst, src []byte) ([]byte, error) {
 	fn := map[int]func(dst, src []byte) []byte{
-		1: s2.Encode, 2: s2.EncodeBetter, 3: s2.EncodeBest,
+		1: s2.Encode, 2: s2.EncodeBetter, 3: s2.EncodeBest, //nolint:staticcheck // Deprecated in favour of MinLZ, which is benchmarked alongside.
 	}[lvl]
 	return func(dst, src []byte) ([]byte, error) { return fn(dst, src), nil }
 }

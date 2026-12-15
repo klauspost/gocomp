@@ -89,7 +89,8 @@ func init() {
 		Module: "github.com/klauspost/pgzip", Kinds: bothKinds,
 		// Blocks are only split within a single stream, so many small files
 		// give it nothing to parallelise.
-		Conc: corpus.KindFile, Levels: deflateLevels(false, 5), // klauspost/compress/flate
+		Conc:   corpus.KindFile,
+		Levels: append(deflateLevels(false, 5), Level{N: pgz.UltraCompression, Name: "ultra", Slow: true}), // klauspost/compress/flate
 		// The block is the unit split across goroutines; the deflate window
 		// stays 32KB. SetConcurrency rejects a block at or below pgzip's 16KB
 		// tail, and swallowing that error would leave concurrency at Reset's
